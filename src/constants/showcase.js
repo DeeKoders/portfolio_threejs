@@ -23,8 +23,45 @@ const cookpitImage = (file, caption) =>
   image("Cookpit", "cookpit", file, caption);
 const labImage = (file, caption) =>
   image("LabReceipt", "labreceipt", file, caption);
+const sprintImage = (file, caption) =>
+  image("SprintYard", "sprintyard", file, caption);
 
 export const showcase = [
+  {
+    slug: "sprintyard",
+    name: "SprintYard",
+    platform: "Self-hosted web app",
+    tagline: "Jira work, quick issue capture and AI-drafted tickets a person approves",
+    summary:
+      "A self-hosted engineering workspace: your Jira work, quick bug capture, and AI-drafted tickets grounded in your code that a person approves.",
+    tags: tags("react", "typescript", "express", "postgresql"),
+    hero: sprintImage("hero.png", "Reviewing an AI-drafted ticket"),
+    overview:
+      "SprintYard is a self-hosted engineering operations workspace for developers, QA engineers and leads. It sits on top of Jira, GitHub and Azure DevOps and brings three daily jobs into one place: working through your tickets, capturing a bug or idea in seconds, and turning a report into a structured ticket grounded in your code and ticket history. Nothing reaches Jira without a person's approval.",
+    features: points([
+      ["My tickets", "Assigned and all-ticket views with search, filters and sorting, and only the status changes Jira allows."],
+      ["Capture drafts", "Press C, describe the issue, attach files and link reference tickets."],
+      ["AI ticket generation", "Anthropic, OpenAI or Gemini run in the background with visible stages, on each member's own key."],
+      ["Provenance and verification", "Statements are labelled by source. File paths and ticket keys the model was never given are removed."],
+      ["Review and approval", "Edit, regenerate one section or restore a version, then approve and create the Jira issue once."],
+      ["Starting briefs", "A private head start on a ticket: where to look, tests, past work, questions and risks."],
+    ]),
+    gallery: [
+      sprintImage("overview.png", "Overview dashboard"),
+      sprintImage("my-tickets.png", "My tickets"),
+      sprintImage("capture.png", "Capturing an issue"),
+      sprintImage("verification.png", "Unverified references removed"),
+      sprintImage("approval.png", "Approve and create in Jira"),
+      sprintImage("starting-brief.png", "Starting brief for a ticket"),
+    ],
+    underTheHood: points([
+      ["Modular monolith", "A React 19 app and an Express 5 API in TypeScript, with PostgreSQL holding both the data and the job queue."],
+      ["Secrets and access", "Keys are encrypted with AES-256-GCM, passwords hashed with scrypt, and workspace membership checked on every request."],
+      ["Guarded AI", "Repository access is read-only, the model has no tools, and secrets are redacted."],
+      ["Tested", "291 tests and 11 browser journeys passing in a local run on 14 December 2026."],
+    ]),
+    pdf: "/showcase/sprintyard/SprintYard-Product-Showcase.pdf",
+  },
   {
     slug: "cookpit",
     name: "Cookpit",
