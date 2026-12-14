@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Tilt from "react-tilt";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 import { styles } from "../styles";
 import { github } from "../assets";
@@ -15,6 +16,7 @@ const ProjectCard = ({
   tags,
   image,
   source_code_link,
+  slug,
 }) => {
   const [showMore, setShowMore] = useState(false);
   return (
@@ -25,7 +27,7 @@ const ProjectCard = ({
           scale: 1,
           speed: 450,
         }}
-        className="bg-tertiary p-5 rounded-2xl w-[90vw] sm:w-[360px]"
+        className="relative bg-tertiary p-5 rounded-2xl w-[90vw] sm:w-[360px]"
       >
         <div className="relative w-full h-[230px] border border-red-50">
           <img
@@ -34,22 +36,33 @@ const ProjectCard = ({
             className="w-full h-full object-cover rounded-2xl"
           />
 
-          <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-            <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-            >
-              <img
-                src={github}
-                alt="source code"
-                className="w-1/2 h-1/2 object-contain"
-              />
+          {source_code_link && (
+            <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
+              <div
+                onClick={() => window.open(source_code_link, "_blank")}
+                className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
+              >
+                <img
+                  src={github}
+                  alt="source code"
+                  className="w-1/2 h-1/2 object-contain"
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
+          <h3 className="text-white font-bold text-[24px]">
+            {slug ? (
+              // stretched over the whole card
+              <Link to={`/projects/${slug}`} className="after:absolute after:inset-0">
+                {name}
+              </Link>
+            ) : (
+              name
+            )}
+          </h3>
           <p
             className={`mt-2 text-secondary text-[14px] ${
               !showMore ? "truncate" : ""
@@ -58,7 +71,7 @@ const ProjectCard = ({
             {description}
           </p>
           <button
-            className="w-full text-right  text-[12px]"
+            className="relative z-10 w-full text-right  text-[12px]"
             onClick={() => {
               setShowMore(!showMore);
             }}
@@ -112,4 +125,4 @@ const Works = () => {
   );
 };
 
-export default SectionWrapper(Works, "works");
+export default SectionWrapper(Works, "works", 0.05);

@@ -35,6 +35,7 @@ import {
   hira,
   musadaq,
 } from "../assets";
+import { showcase } from "./showcase";
 
 export const navLinks = [
   { id: "github", title: "Github" },
@@ -171,6 +172,14 @@ const testimonials = [
 ];
 
 const projects = [
+  // projects with their own page at /projects/<slug>
+  ...showcase.map(({ slug, name, summary, tags, hero }) => ({
+    slug,
+    name,
+    description: summary,
+    tags,
+    image: hero.src,
+  })),
   {
     name: "AUTOPARTS",
     description:
