@@ -7,6 +7,15 @@ const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const GITHUB_URL = "https://github.com/DeeKoders";
+  const renderLink = (link) =>
+    link.id === "github" ? (
+      <a target="_blank" rel="noopener noreferrer" href={GITHUB_URL}>
+        {link.title}
+      </a>
+    ) : (
+      // "/#id" so the menu also works from a project page
+      <Link to={`/#${link.id}`}>{link.title}</Link>
+    );
   return (
     <nav
       className={`${styles.paddingX} w-full flex items-center py-5 fixed top-0 z-20 bg-primary`}
@@ -40,12 +49,7 @@ const Navbar = () => {
                 } hover:text-white text-[18px] font-medium cursor-pointer `}
                 onClick={() => setActive(link.title)}
               >
-                <a
-                  target={link.id === "github" ? "_blank" : "_self"}
-                  href={link.id === "github" ? GITHUB_URL : `#${link.id}`}
-                >
-                  {link.title}
-                </a>
+                {renderLink(link)}
               </li>
             );
           })}
@@ -75,12 +79,7 @@ const Navbar = () => {
                       setActive(link.title);
                     }}
                   >
-                    <a
-                      target={link.id === "github" ? "_blank" : "_self"}
-                      href={link.id === "github" ? GITHUB_URL : `#${link.id}`}
-                    >
-                      {link.title}
-                    </a>
+                    {renderLink(link)}
                   </li>
                 );
               })}
