@@ -25,8 +25,45 @@ const labImage = (file, caption) =>
   image("LabReceipt", "labreceipt", file, caption);
 const sprintImage = (file, caption) =>
   image("SprintYard", "sprintyard", file, caption);
+const gymImage = (file, caption) =>
+  image("Gym Manager", "gym-manager", file, caption);
 
 export const showcase = [
+  {
+    slug: "gym-manager",
+    name: "Gym Manager",
+    platform: "Google Apps Script web app",
+    tagline: "Members, memberships and monthly fees, kept in the gym's own Google account",
+    summary:
+      "A member, membership and monthly-fee system for a gym that runs entirely inside the owner's own Google account, at no monthly cost.",
+    tags: tags("apps-script", "sheets", "drive", "javascript"),
+    hero: gymImage("hero.png", "Collecting overdue fees"),
+    overview:
+      "Gym Manager is a member, membership and monthly-fee system for a single gym owner. It is built on Google Apps Script, with Google Sheets as the database and Google Drive for backups, and a plain HTML, CSS and JavaScript front end. There are no servers, no paid services and no third-party libraries, so each gym runs it in its own Google account at no monthly cost.",
+    features: points([
+      ["Dashboard", "Six live tiles, overdue fees, memberships ending soon and recent sign-ups, recalculated on every visit."],
+      ["Members and memberships", "Search, filters and paging. Terms of 1 to 36 months, renewals and cancellation, with members archived rather than deleted."],
+      ["Fee collection", "Full or part payments in cash or bank transfer, an invoice for each month of a term, and numbered printable receipts."],
+      ["Safeguards", "Reversals need a written reason, and invoice cancellation and one-time payment keys protect the books."],
+      ["WhatsApp reminders", "One-click links with the message already typed in. The app never sends anything by itself."],
+      ["Reports and backups", "Collection, pending-fee and membership reports with CSV export, plus verified nightly backups to Drive."],
+    ]),
+    gallery: [
+      gymImage("dashboard.png", "Dashboard"),
+      gymImage("members.png", "Members list"),
+      gymImage("member-profile.png", "Member profile"),
+      gymImage("receipt.png", "Payment receipt"),
+      gymImage("collection-report.png", "Collection report"),
+      gymImage("pending-fees.png", "Pending fees report"),
+    ],
+    underTheHood: points([
+      ["Zero dependencies", "About 3,400 lines of backend and 2,400 of front end, with no npm package, no CDN and no external request."],
+      ["Money done carefully", "Amounts are stored as whole paisa, never floating point, and a membership's status is worked out from its dates instead of being stored."],
+      ["Security", "Passwords are hashed with salted PBKDF2, sessions expire, sign-in locks out after repeated failures and output is escaped."],
+      ["Tested", "316 automated tests pass. The screenshots come from the real front end running against local simulations of Sheets and Drive; it has not yet run in real Apps Script."],
+    ]),
+    pdf: "/showcase/gym-manager/GymManager-Product-Showcase.pdf",
+  },
   {
     slug: "sprintyard",
     name: "SprintYard",

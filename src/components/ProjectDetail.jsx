@@ -10,7 +10,7 @@ const PdfButton = ({ href }) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-block shrink-0 bg-tertiary text-white font-bold py-3 px-8 rounded-xl shadow-md shadow-primary border border-[#915EFF] hover:bg-[#915EFF]"
+    className="inline-block shrink-0 whitespace-nowrap bg-tertiary text-white font-bold py-3 px-8 rounded-xl shadow-md shadow-primary border border-[#915EFF] hover:bg-[#915EFF]"
   >
     Explore Entire Product
   </a>

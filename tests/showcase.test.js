@@ -5,7 +5,7 @@ import { basename, dirname, join } from "node:path";
 import { showcase, findProject } from "../src/constants/showcase.js";
 
 test("the showcase projects exist in order", () => {
-  assert.deepEqual(showcase.map((p) => p.slug), ["sprintyard", "cookpit", "labreceipt"]);
+  assert.deepEqual(showcase.map((p) => p.slug), ["gym-manager", "sprintyard", "cookpit", "labreceipt"]);
 });
 
 test("unknown slug finds nothing", () => {
