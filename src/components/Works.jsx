@@ -95,6 +95,9 @@ const ProjectCard = ({
   );
 };
 
+// only projects with their own page; the older ones stay hidden in constants
+const visibleProjects = projects.filter((project) => project.slug);
+
 const Works = () => {
   return (
     <>
@@ -117,7 +120,7 @@ const Works = () => {
       </div>
 
       <div className="mt-20 flex flex-wrap gap-7">
-        {projects.map((project, index) => (
+        {visibleProjects.map((project, index) => (
           <ProjectCard key={`project-${index}`} index={index} {...project} />
         ))}
       </div>
