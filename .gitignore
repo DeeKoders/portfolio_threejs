@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Source PDFs and screenshots; the site uses the copies in public/showcase
+/src/assets/Project Showcase/
