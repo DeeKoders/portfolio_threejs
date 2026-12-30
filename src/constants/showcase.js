@@ -27,8 +27,82 @@ const sprintImage = (file, caption) =>
   image("SprintYard", "sprintyard", file, caption);
 const gymImage = (file, caption) =>
   image("Gym Manager", "gym-manager", file, caption);
+const posImage = (file, caption) =>
+  image("Restaurant POS", "restaurant-pos", file, caption);
+const kharchaImage = (file, caption) =>
+  image("Kharcha Warcha", "kharcha-warcha", file, caption);
 
 export const showcase = [
+  {
+    slug: "kharcha-warcha",
+    name: "Kharcha Warcha",
+    platform: "Android app",
+    tagline: "Daily spending and the shopping list, written the way you would in a chat",
+    summary:
+      "A personal Android app for daily spending and the shopping list: type \"chai 150\" and it becomes an entry, tick an item and it becomes spending.",
+    tags: tags("expo", "react-native", "typescript", "supabase"),
+    hero: kharchaImage("hero.png", "Spending, shopping list and monthly summary in the dark theme"),
+    overview:
+      "Kharcha Warcha is a personal Android app for two things that usually end up in chats and notes: what was spent, and what still has to be bought. Both are typed as short lines. Ticking something off the shopping list and entering its price turns it into spending, so nothing is written twice. The data sits in the person's own Supabase project, with no custom server.",
+    features: points([
+      ["One line is enough", "\"chai 150, roti 40\" becomes two entries, with no form and no category to pick first."],
+      ["A list that becomes spending", "Tick an item, enter what it cost, and it moves to the spending list by itself."],
+      ["Categories that learn", "The app reuses the category from last time, then looks for common words in Urdu and English."],
+      ["A clear month", "Total, categories, days, the last six months, and estimates against actual prices."],
+      ["Search and filters", "Find entries by word, period, category and payment method, with the total of the result."],
+      ["Yours to take along", "Export everything as JSON or the entries as CSV, and delete the account from inside the app."],
+    ]),
+    gallery: [
+      kharchaImage("quick-entry.png", "Two entries from one line"),
+      kharchaImage("buying-item.png", "Entering the price of a bought item"),
+      kharchaImage("monthly-summary.png", "Monthly summary by category"),
+      kharchaImage("six-months.png", "Estimates and the last six months"),
+      kharchaImage("search.png", "Searching old entries"),
+      kharchaImage("offline.png", "Reading saved data offline"),
+    ],
+    underTheHood: points([
+      ["No server to look after", "An Expo and React Native app talks to Supabase directly, and row level security on all five tables keeps each person's data apart."],
+      ["Nothing saved twice", "Every record gets its identity on the phone, so a retry after a lost connection sends the same one. New entries do need a connection."],
+      ["Rules in the database", "A purchase and its bought item are stored in one transaction, and amounts are whole paisa, never drifting decimals."],
+      ["Tested", "21 unit tests and 21 database tests passing in a local run on 30 December 2026. The screenshots come from an Android emulator with made-up data."],
+    ]),
+    pdf: "/showcase/kharcha-warcha/KharchaWarcha-Product-Showcase.pdf",
+  },
+  {
+    slug: "restaurant-pos",
+    name: "Restaurant POS",
+    platform: "Google Apps Script web app",
+    tagline: "Orders, payments and daily figures, kept in the restaurant's own Google account",
+    summary:
+      "Orders, payments and daily figures for one restaurant, on a phone, tablet or counter screen, with no paid service or rented server behind it.",
+    tags: tags("apps-script", "google-sheets", "javascript", "mobile-first"),
+    hero: posImage("hero.png", "Taking an order at the counter"),
+    overview:
+      "Restaurant POS is a mobile-first app for one restaurant in Pakistan. Cashiers and waiters take orders and payments on a phone, a tablet or the counter screen, and the owner sees sales, expenses, menu and staff in the same app. It runs on Google Apps Script and keeps everything in a Google Sheet that belongs to the restaurant, with no paid service behind it.",
+    features: points([
+      ["Orders in a few taps", "Dine-in, takeaway and delivery, with the total and the main button always in view."],
+      ["One next step", "Start preparing, Mark ready and Complete order sit under each order in the list."],
+      ["Completed does not mean paid", "Progress and payment are separate, and finished orders that still owe money have their own list."],
+      ["Menu and expenses", "Prices, a sold-out switch and archiving, plus expenses that are voided with a reason and never deleted."],
+      ["Reports and downloads", "Day, week, month or your own dates, by payment method and order type, and as CSV files."],
+      ["Staff accounts", "Each person has a username and PIN, with lockouts, instant deactivation and an activity log."],
+    ]),
+    gallery: [
+      posImage("home.png", "Home during a busy evening"),
+      posImage("open-orders.png", "Open orders"),
+      posImage("take-payment.png", "Taking a payment"),
+      posImage("menu.png", "Menu with a sold-out item"),
+      posImage("daily-report.png", "Daily report"),
+      posImage("phone-order.png", "Reviewing an order on a phone"),
+    ],
+    underTheHood: points([
+      ["A sheet used carefully", "One file touches the spreadsheet. Saves take a lock and write a journal, so an interrupted save is finished later."],
+      ["No double orders", "Each order carries a request key, so tapping again after a lost connection finds the same order."],
+      ["The server decides", "Prices, totals, discount limits and roles are checked on the server for every request, and PINs are hashed with salted PBKDF2."],
+      ["Tested", "146 automated tests and 33 browser tests passing in a local run on 30 December 2026. The screenshots come from the real app code on a simulated Google runtime, not on Google's servers."],
+    ]),
+    pdf: "/showcase/restaurant-pos/RestaurantPOS-Product-Showcase.pdf",
+  },
   {
     slug: "gym-manager",
     name: "Gym Manager",
