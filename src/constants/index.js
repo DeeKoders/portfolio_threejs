@@ -149,6 +149,15 @@ const experiences = [
         ],
       },
       {
+        name: "AstroLabs",
+        about: "Client platform and employee portal for a company that helps businesses set up in Saudi Arabia and the UAE",
+        points: [
+          "Worked as a team lead on the project while staying hands-on with development.",
+          "Built the entire subscriptions module.",
+          "Contributed to the project revamp and handled day-to-day tickets, from fixes to improvements.",
+        ],
+      },
+      {
         name: "Expedient VMS",
         about: "Vendor management system, built with the MERN stack",
         points: [
