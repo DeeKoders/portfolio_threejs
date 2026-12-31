@@ -47,11 +47,12 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
       >
-        I'm a skilled software developer with experience in Web Development, and
-        expertise in frameworks like React.js, Next.js, Node.js, Express.js and
-        Three.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems. Let's work together to bring your ideas to life!
+        I'm a full stack engineer at ProductBox, building web products from the
+        interface to the database with React, Next.js, TypeScript, Node.js and
+        .NET. I focus on putting AI to practical use: I build tools on the
+        Anthropic, OpenAI and Gemini APIs, and I use AI agents such as Claude
+        Code in my daily work, while staying responsible for the design and
+        quality of what ships.
       </motion.p>
 
       <div className="mt-20 flex flex-wrap gap-10">

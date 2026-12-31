@@ -1,5 +1,4 @@
 import {
-  mobile,
   backend,
   creator,
   web,
@@ -71,8 +70,8 @@ const services = [
     icon: backend,
   },
   {
-    title: "Flutter Developer",
-    icon: mobile,
+    title: "AI Product Developer",
+    icon: creator,
   },
 ];
 
@@ -133,17 +132,37 @@ const technologies = [
 
 const experiences = [
   {
-    title: "Associate Full-Stack Engineer",
+    title: "Full Stack Engineer",
     company_name: "ProductBox",
     icon: productboxlogo,
     iconBg: "#FFFFFF",
     date: "July 2022 - Present",
-    points: [
-      "Developing and maintaining web applications using MERN Stack and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "As an Associate Full Stack Engineer at ProductBox , I contributed to the development of various web applications, including a health care project and a vendor management system. In my role, I worked as a Full Stack Web Engineer, collaborating with a team of developers to build robust web applications.",
-      "In the health care project, I played a pivotal role in enhancing the functionality and user experience of the platform. My responsibilities included implementing new features, fixing bugs, and optimizing performance. I leveraged my expertise in frontend development to create a responsive and intuitive user interface. In addition, I worked on the backend to develop and maintain server-side code.",
-      "In the health care project, I played a pivotal role in enhancing the functionality and user experience of the platform. My responsibilities included implementing new features, fixing bugs, and optimizing performance. I leveraged my expertise in frontend development to create a responsive and intuitive user interface. In addition, I worked on the backend to develop and maintain server-side code.",
+    projects: [
+      {
+        name: "NewCourseCC",
+        about: "IRS filing platform for mortgage servicers and financial institutions",
+        points: [
+          "Built much of the React and TypeScript front end, from the first commit through dashboards, filterable tables, filing details and approval steps.",
+          "Built .NET and SQL Server features, including activity history, CSV and ZIP exports, scheduled email digests and yearly summary reports.",
+          "Reworked a heavy reporting job to read each client's records once, instead of again for every report.",
+          "Built most of the company's marketing website with Astro and Tailwind CSS.",
+        ],
+      },
+      {
+        name: "Expedient VMS",
+        about: "Vendor management system, built with the MERN stack",
+        points: [
+          "Built full stack features, including timezone handling and payroll management.",
+          "Moved several portals out of a single app into a monorepo, giving each its own app with shared code and less duplication.",
+        ],
+      },
+      {
+        name: "Therappy",
+        about: "Therapy platform with a web admin portal and mobile apps",
+        points: [
+          "Built features and fixed bugs in the Node.js API and React admin portal, covering appointments, payments, therapist profiles and notifications.",
+        ],
+      },
     ],
   },
 ];

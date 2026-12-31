@@ -42,16 +42,27 @@ const ExperienceCard = ({ experience }) => {
         </p>
       </div>
 
-      <ul className="mt-5 list-disc ml-5 space-y-2">
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className="text-white-100 text-[14px] pl-1 tracking-wider"
+      {experience.projects.map((project) => (
+        <div key={project.name} className="mt-5">
+          <h4 className="text-white text-[17px] font-bold">{project.name}</h4>
+          <p
+            className="text-secondary"
+            style={{ margin: 0, fontSize: 14, fontWeight: 400 }}
           >
-            {point}
-          </li>
-        ))}
-      </ul>
+            {project.about}
+          </p>
+          <ul className="mt-2 list-disc ml-5 space-y-2">
+            {project.points.map((point) => (
+              <li
+                key={point}
+                className="text-white-100 text-[14px] pl-1 tracking-wider"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </VerticalTimelineElement>
   );
 };
